@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% from 'fields.html' import input, field_error, select_start, option %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+  <div class="shell inner form-page">
+    <a class="text-link back" href="{{ url_for(back) }}">← {{ 'Цели' if back == 'goals' else 'Счета и категории' }}</a>
+    <header class="page-head"><h1>{{ title }}</h1></header>
+    <form method="post" class="editor">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      {% if not goal %}{{ input(form, 'name', 'Название') }}{% endif %}
+      {% if entity == 'account' %}
+        {{ input(form, 'opening', 'Начальный остаток, ₽', inputmode='decimal', placeholder='0,00') }}
+      {% elif entity == 'category' %}
+        <label class="field">
+          <span>Тип *</span>
+          {{ select_start(form, 'kind') }}
+            {{ option(form, 'kind', '', 'Выберите тип') }}
+            {{ option(form, 'kind', 'income', 'Доход') }}
+            {{ option(form, 'kind', 'expense', 'Расход') }}
+          </select>
+          {{ field_error(form, 'kind') }}
+        </label>
+      {% else %}
+        {% if not goal %}
+          {{ input(form, 'target', 'Целевая сумма, ₽', inputmode='decimal', placeholder='0,00') }}
+          {{ input(form, 'deadline', 'Срок', type='date') }}
+        {% endif %}
+        {{ input(form, 'saved', 'Накоплено, ₽', inputmode='decimal', placeholder='0,00') }}
+      {% endif %}
+      <div class="form-actions"><button class="button">Сохранить</button><a class="text-link" href="{{ url_for(back) }}">Отмена</a></div>
+    </form>
+  </div>
+{% endblock %}

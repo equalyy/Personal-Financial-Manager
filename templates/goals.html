@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Цели{% endblock %}
+{% block content %}
+  <div class="shell inner">
+    <header class="page-head head-actions">
+      <h1>Финансовые цели</h1>
+      <a class="button" href="{{ url_for('goal_form') }}">＋ Добавить цель</a>
+    </header>
+    {% if goals %}
+      <div class="goal-grid">
+        {% for goal in goals %}
+          {% set percent = progress(goal) %}
+          <article class="goal">
+            <p class="caption muted">Срок · {{ goal.deadline | local_date }}</p>
+            <h2>{{ goal.name }}</h2>
+            <p class="goal-amount">{{ goal.saved | money }} <span>из {{ goal.target | money }}</span></p>
+            <div class="goal-progress">
+              <progress max="100" value="{{ [percent, 100] | min }}" aria-label="Прогресс цели"></progress>
+              <span class="tabular">{{ percent | percentage }}</span>
+            </div>
+            <a class="text-link" href="{{ url_for('goal_form', identifier=goal.id) }}">Изменить накопления <span aria-hidden="true">↗</span></a>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="empty">Целей пока нет. Добавьте цель и укажите, сколько уже накопили.</p>
+    {% endif %}
+  </div>
+{% endblock %}

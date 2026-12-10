@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+{% from 'table.html' import operation_table %}
+{% block content %}
+  <section class="hero">
+    <div class="shell hero-content">
+      {% if demo %}<p class="caption demo-label">Учебные данные</p>{% endif %}
+      <h1>Персональный<br>финансовый<br class="mobile-break"> менеджер</h1>
+      <p class="hero-copy">Ваши счета, операции и цели в одном месте.</p>
+      <a class="button" href="{{ url_for('operations') }}">Журнал операций <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+
+  <div class="shell dashboard">
+    <section aria-labelledby="summary">
+      <div class="section-head">
+        <h2 id="summary">Финансовый обзор</h2>
+        <span class="caption">{{ month }}</span>
+      </div>
+      <dl class="metrics">
+        <div>
+          <dt>Общий баланс</dt>
+          <dd class="{{ 'negative' if balance < 0 }}">{{ balance | money }}</dd>
+        </div>
+        <div>
+          <dt>Доходы за месяц</dt>
+          <dd>{{ income | money }}</dd>
+        </div>
+        <div>
+          <dt>Расходы за месяц</dt>
+          <dd>{{ expense | money }}</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="chart-grid" aria-label="Графики за месяц">
+      <article class="chart-panel">
+        <div class="chart-head">
+          <h2>Денежный поток</h2>
+          <span class="caption">Нарастающим итогом</span>
+        </div>
+        {% if income or expense %}
+          <div class="chart-key caption">
+            <span><i></i>Доходы</span>
+            <span><i class="dashed"></i>Расходы</span>
+          </div>
+          <div class="line-chart"><canvas id="cashflow" role="img" aria-label="Динамика. Доходы {{ income | money }}, расходы {{ expense | money }}"></canvas></div>
+        {% else %}
+          <p class="empty">В этом месяце пока нет доходов и расходов.</p>
+        {% endif %}
+      </article>
+      <article class="chart-panel">
+        <div class="chart-head">
+          <h2>Структура расходов</h2>
+          <span class="caption">По категориям</span>
+        </div>
+        {% if expense %}
+          <div class="spending">
+            <div class="ring-chart"><canvas id="spending" aria-hidden="true"></canvas></div>
+            <ul id="spending-key" class="spending-key"></ul>
+          </div>
+        {% else %}
+          <p class="empty">В этом месяце пока нет расходов.</p>
+        {% endif %}
+      </article>
+    </section>
+
+    <section class="split section-space" aria-labelledby="account-summary">
+      <div class="section-head">
+        <h2 id="account-summary">Остатки по счетам</h2>
+        <a class="text-link" href="{{ url_for('accounts') }}">Управление счетами <span aria-hidden="true">↗</span></a>
+      </div>
+      {% if accounts %}
+        <dl class="balance-list">
+          {% for account in accounts %}
+            <div><dt>{{ account.name }}{% if not account.active %}<span class="caption muted"> · Архив</span>{% endif %}</dt><dd class="{{ 'negative' if account.balance < 0 }}">{{ account.balance | money }}</dd></div>
+          {% endfor %}
+        </dl>
+      {% else %}
+        <p class="empty">Счётов пока нет.</p>
+      {% endif %}
+    </section>
+
+    <section class="section-space" aria-labelledby="latest">
+      <div class="section-head">
+        <h2 id="latest">Последние операции</h2>
+        <a class="text-link" href="{{ url_for('operations') }}">Все операции <span aria-hidden="true">↗</span></a>
+      </div>
+      {{ operation_table(recent) }}
+    </section>
+  </div>
+{% endblock %}
+{% block scripts %}
+  <script id="chart-data" type="application/json">{{ chart_data | tojson }}</script>
+  <script src="{{ url_for('static', filename='vendor/chart.umd.min.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='charts.js') }}" defer></script>
+{% endblock %}

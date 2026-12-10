@@ -1,0 +1,20 @@
+{% macro field_error(form, name) %}
+  {% if form.errors.get(name) %}<span class="field-error" id="{{ name }}-error">{{ form.errors[name] }}</span>{% endif %}
+{% endmacro %}
+{% macro input(form, name, label, type='text', required=true, inputmode='', placeholder='', maxlength=80) %}
+  <label class="field" for="{{ name }}">
+    <span>{{ label }}{% if required %} <span aria-hidden="true">*</span>{% endif %}</span>
+    <input id="{{ name }}" name="{{ name }}" type="{{ type }}" value="{{ form.values.get(name, '') }}" maxlength="{{ maxlength }}"
+           {% if required %}required{% endif %}{% if inputmode %} inputmode="{{ inputmode }}"{% endif %}
+           {% if placeholder %} placeholder="{{ placeholder }}"{% endif %}
+           {% if form.errors.get(name) %} aria-invalid="true" aria-describedby="{{ name }}-error"{% endif %}>
+    {{ field_error(form, name) }}
+  </label>
+{% endmacro %}
+{% macro select_start(form, name, required=true) -%}
+  <select id="{{ name }}" name="{{ name }}"{% if required %} required{% endif %}
+    {% if form.errors.get(name) %} aria-invalid="true" aria-describedby="{{ name }}-error"{% endif %}>
+{%- endmacro %}
+{% macro option(form, name, value, label, kind='') %}
+  <option value="{{ value }}"{% if kind %} data-kind="{{ kind }}"{% endif %}{% if form.values.get(name, '') | string == value | string %} selected{% endif %}>{{ label }}</option>
+{% endmacro %}

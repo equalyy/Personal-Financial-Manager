@@ -1,0 +1,41 @@
+{
+  "description": "Учебные данные. Все названия, суммы и результаты вымышлены. Суммы в копейках, номер месяца относительно даты загрузки.",
+  "accounts": [
+    ["main", "Основной счёт", 4700000],
+    ["reserve", "Резерв", 1500000]
+  ],
+  "categories": [
+    ["salary", "Зарплата", "income"],
+    ["freelance", "Подработка", "income"],
+    ["home", "Дом", "expense"],
+    ["food", "Продукты", "expense"],
+    ["transport", "Транспорт", "expense"],
+    ["leisure", "Досуг", "expense"]
+  ],
+  "operations": [
+    [-1, 1, "income", 6300000, "main", "salary", null, "Аванс"],
+    [-1, 3, "expense", 3450000, "main", "home", null, "Аренда"],
+    [-1, 6, "expense", 450000, "main", "food", null, "Покупки на неделю"],
+    [-1, 9, "transfer", 1000000, "main", null, "reserve", "Перевод в резерв"],
+    [-1, 12, "expense", 155000, "main", "transport", null, "Проездной"],
+    [-1, 15, "income", 1200000, "main", "freelance", null, "Учебный проект"],
+    [-1, 18, "expense", 420000, "main", "leisure", null, "Книги"],
+    [-1, 22, "expense", 718500, "main", "food", null, "Продукты"],
+    [-1, 25, "expense", 246500, "main", "home", null, "Коммунальные платежи"],
+    [-1, 28, "expense", 119000, "main", "transport", null, "Поездка"],
+    [0, 1, "income", 6500000, "main", "salary", null, "Зарплата"],
+    [0, 2, "expense", 3450000, "main", "home", null, "Аренда"],
+    [0, 3, "expense", 760000, "main", "food", null, "Покупки на неделю"],
+    [0, 4, "transfer", 850000, "main", null, "reserve", "Пополнение резерва"],
+    [0, 5, "expense", 246000, "main", "transport", null, "Проездной"],
+    [0, 6, "income", 1850000, "main", "freelance", null, "Учебный проект"],
+    [0, 7, "expense", 565000, "main", "food", null, "Покупки к ужину"],
+    [0, 8, "expense", 420000, "main", "leisure", null, "Билеты на выставку"],
+    [0, 9, "expense", 174000, "main", "transport", null, "Поездка"],
+    [0, 10, "expense", 210000, "main", "leisure", null, "Книги"]
+  ],
+  "goals": [
+    ["Финансовая подушка", 15000000, 7250000, 150],
+    ["Путешествие", 10000000, 2500000, 90]
+  ]
+}

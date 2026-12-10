@@ -1,0 +1,33 @@
+{% macro operation_table(rows, editable=false) %}
+  {% if rows %}
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Таблица операций">
+      <table>
+        <thead><tr>
+          <th scope="col">Дата</th><th scope="col">Тип</th><th scope="col">Счёт</th>
+          <th scope="col">Категория</th><th scope="col">Комментарий</th><th scope="col" class="numeric">Сумма</th>
+          {% if editable %}<th scope="col">Действия</th>{% endif %}
+        </tr></thead>
+        <tbody>
+          {% for row in rows %}
+            <tr>
+              <td class="tabular">{{ row.day | local_date }}</td>
+              <td>{{ kinds[row.kind] }}</td>
+              <td>{{ row.account }}{% if row.recipient %} → {{ row.recipient }}{% endif %}</td>
+              <td>{{ row.category or '—' }}</td>
+              <td class="comment">{{ row.comment or '—' }}</td>
+              <td class="numeric">{{ {'income': '+', 'expense': '−', 'transfer': ''}[row.kind] }}{{ row.amount | money }}</td>
+              {% if editable %}
+                <td class="row-actions">
+                  <a class="text-link" href="{{ url_for('operation_form', identifier=row.id) }}">Изменить</a>
+                  <a class="text-link" href="{{ url_for('delete_operation', identifier=row.id) }}">Удалить</a>
+                </td>
+              {% endif %}
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="empty">{{ 'По выбранным условиям операций нет.' if editable else 'Операций пока нет.' }}</p>
+  {% endif %}
+{% endmacro %}

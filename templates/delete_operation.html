@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Удалить операцию{% endblock %}
+{% block content %}
+  <div class="shell inner form-page">
+    <a class="text-link back" href="{{ url_for('operations') }}">← Журнал операций</a>
+    <header class="page-head"><h1>Удалить операцию?</h1></header>
+    <p>{{ kinds[operation.kind] }} · {{ operation.day | local_date }} · {{ operation.amount | money }}</p>
+    <p>Остатки по счетам будут пересчитаны.</p>
+    <form method="post" class="form-actions">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="button">Удалить</button>
+      <a class="text-link" href="{{ url_for('operations') }}">Отмена</a>
+    </form>
+  </div>
+{% endblock %}

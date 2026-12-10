@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block title %}Счета и категории{% endblock %}
+{% block content %}
+  <div class="shell inner">
+    <header class="page-head"><h1>Счета и категории</h1></header>
+    <section aria-labelledby="accounts-title">
+      <div class="section-head">
+        <h2 id="accounts-title">Счета</h2>
+        <a class="button" href="{{ url_for('new_account') }}">＋ Создать счёт</a>
+      </div>
+      {% if accounts %}
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Таблица счетов">
+          <table>
+            <thead><tr><th scope="col">Счёт</th><th scope="col">Статус</th><th scope="col" class="numeric">Начальный остаток</th><th scope="col" class="numeric">Текущий остаток</th><th scope="col">Действие</th></tr></thead>
+            <tbody>
+              {% for account in accounts %}
+                <tr>
+                  <td>{{ account.name }}</td>
+                  <td class="caption muted">{{ 'Активный' if account.active else 'Архив' }}</td>
+                  <td class="numeric">{{ account.opening | money }}</td>
+                  <td class="numeric {{ 'negative' if account.balance < 0 }}">{{ account.balance | money }}</td>
+                  <td>
+                    <form method="post" action="{{ url_for('account_activity', identifier=account.id) }}">
+                      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                      <button class="text-link" name="action" value="{{ 'archive' if account.active else 'restore' }}">{{ 'Архивировать' if account.active else 'Восстановить' }}</button>
+                    </form>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="empty">Добавьте счёт, чтобы записывать операции.</p>
+      {% endif %}
+    </section>
+    <section class="section-space" aria-labelledby="categories-title">
+      <div class="section-head">
+        <h2 id="categories-title">Категории</h2>
+        <a class="button" href="{{ url_for('new_category') }}">＋ Создать категорию</a>
+      </div>
+      {% if categories %}
+        <div class="category-grid">
+          {% for kind in ['income', 'expense'] %}
+            <div>
+              <h3 class="caption muted">{{ 'Доходы' if kind == 'income' else 'Расходы' }}</h3>
+              <ul class="category-list">
+                {% for category in categories if category.kind == kind %}
+                  <li>{{ category.name }}</li>
+                {% else %}
+                  <li class="muted">Категорий пока нет.</li>
+                {% endfor %}
+              </ul>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="empty">Категорий пока нет.</p>
+      {% endif %}
+    </section>
+  </div>
+{% endblock %}

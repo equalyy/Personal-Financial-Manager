@@ -1,0 +1,44 @@
+{% macro links() %}
+  {% for endpoint, label in [('overview', 'Обзор'), ('accounts', 'Счета и категории'), ('operations', 'Операции'), ('goals', 'Цели')] %}
+    {% set active = request.endpoint == endpoint
+        or (endpoint == 'accounts' and request.endpoint in ['new_account', 'new_category', 'account_activity'])
+        or (endpoint == 'operations' and request.endpoint in ['operation_form', 'delete_operation'])
+        or (endpoint == 'goals' and request.endpoint == 'goal_form') %}
+    <a href="{{ url_for(endpoint) }}"{% if active %} aria-current="page"{% endif %}>{{ label }}</a>
+  {% endfor %}
+{% endmacro %}
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>{% block title %}Обзор{% endblock %} · Финансовый менеджер</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="site-header">
+    <div class="shell topbar">
+      <details class="mobile-menu">
+        <summary aria-label="Меню"><span aria-hidden="true">☰</span></summary>
+        <nav aria-label="Навигация">{{ links() }}</nav>
+      </details>
+      <a class="wordmark" href="{{ url_for('overview') }}">ФИНАНСЫ<span class="wordmark-divider"></span>ЛИЧНОЕ</a>
+      <nav class="desktop-nav" aria-label="Навигация">{{ links() }}</nav>
+      <a class="button button-small header-action" href="{{ url_for('operation_form') }}"><span aria-hidden="true">＋</span><span>Операция</span></a>
+    </div>
+  </header>
+  {% for message in get_flashed_messages() %}
+    <div class="shell flash" role="status">{{ message }}</div>
+  {% endfor %}
+  <main id="main">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="shell footer">
+    <span class="caption">Персональный финансовый менеджер</span>
+    <span>Все счета в рублях · RUB</span>
+  </footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}Ошибка {{ code }}{% endblock %}
+{% block content %}
+  <div class="shell inner form-page">
+    <header class="page-head"><h1>Ошибка {{ code }}</h1></header>
+    <p>{{ message }}</p>
+    <a class="text-link" href="{{ url_for('overview') }}">← Вернуться к обзору</a>
+  </div>
+{% endblock %}

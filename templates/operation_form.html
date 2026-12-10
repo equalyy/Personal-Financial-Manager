@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% from 'fields.html' import input, field_error, select_start, option %}
+{% set title = 'Изменить операцию' if existing else 'Новая операция' %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+  <div class="shell inner form-page">
+    <a class="text-link back" href="{{ url_for('operations') }}">← Журнал операций</a>
+    <header class="page-head"><h1>{{ title }}</h1></header>
+    <form method="post" class="editor" id="operation-editor">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="form-grid">
+        <label class="field">
+          <span>Тип *</span>
+          {{ select_start(form, 'kind') }}
+            {% for key, label in kinds.items() %}{{ option(form, 'kind', key, label) }}{% endfor %}
+          </select>
+          {{ field_error(form, 'kind') }}
+        </label>
+        {{ input(form, 'day', 'Дата', type='date') }}
+        {{ input(form, 'amount', 'Сумма, ₽', inputmode='decimal', placeholder='0,00') }}
+        <label class="field">
+          <span>Счёт *</span>
+          {{ select_start(form, 'account_id') }}
+            {{ option(form, 'account_id', '', 'Выберите счёт') }}
+            {% for account in accounts if account.active or (existing and account.id == existing.account_id) %}
+              {{ option(form, 'account_id', account.id, account.name ~ (' · архив' if not account.active else '')) }}
+            {% endfor %}
+          </select>
+          {{ field_error(form, 'account_id') }}
+        </label>
+        <label class="field" data-operation-field="category">
+          <span>Категория *</span>
+          {{ select_start(form, 'category_id', false) }}
+            {{ option(form, 'category_id', '', 'Выберите категорию') }}
+            {% for category in categories %}
+              {{ option(form, 'category_id', category.id, category.name ~ ' · ' ~ kinds[category.kind], category.kind) }}
+            {% endfor %}
+          </select>
+          {{ field_error(form, 'category_id') }}
+        </label>
+        <label class="field" data-operation-field="recipient">
+          <span>Счёт-получатель *</span>
+          {{ select_start(form, 'recipient_id', false) }}
+            {{ option(form, 'recipient_id', '', 'Выберите счёт-получатель') }}
+            {% for account in accounts if account.active or (existing and account.id == existing.recipient_id) %}
+              {{ option(form, 'recipient_id', account.id, account.name ~ (' · архив' if not account.active else '')) }}
+            {% endfor %}
+          </select>
+          {{ field_error(form, 'recipient_id') }}
+        </label>
+      </div>
+      {{ input(form, 'comment', 'Комментарий', required=false, maxlength=240) }}
+      <div class="form-actions"><button class="button">Сохранить</button><a class="text-link" href="{{ url_for('operations') }}">Отмена</a></div>
+    </form>
+  </div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='operation.js') }}" defer></script>{% endblock %}
