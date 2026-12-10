@@ -162,7 +162,7 @@ button, input, select { font: inherit; }
   display: grid;
   align-items: center;
   min-height: 402px;
-  background: var(--canvas) url("hero.webp") right center / max(86%, 1060px) auto no-repeat;
+  background: var(--canvas) url("hero-glass.webp") right center / max(86%, 1060px) auto no-repeat;
   border-bottom: 1px solid var(--line);
 }
 .hero-content { padding-block: 48px; }
@@ -280,7 +280,7 @@ progress::-moz-progress-bar { background: var(--ink); }
   .chart-grid { gap: 20px; }
   .filters { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .filter-actions { grid-column: 1 / -1; padding-top: 0; }
-  .hero { background-position: left center; }
+  .hero { background-position: right bottom; }
 }
 @media (max-width: 850px) {
   .chart-grid { grid-template-columns: 1fr; }
@@ -299,7 +299,7 @@ progress::-moz-progress-bar { background: var(--ink); }
   .header-action { width: 40px; padding: 0; }
   .header-action span:first-child { font-size: 18px; }
   .header-action span + span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .hero { min-height: 420px; background-size: auto 260px; background-position: 70% bottom; align-items: start; }
+  .hero { min-height: 420px; background-size: auto 260px; background-position: right bottom; align-items: start; }
   .hero-content { padding-top: 30px; padding-bottom: 185px; }
   .hero h1 { font-size: clamp(31px, 7vw, 47px); letter-spacing: 2px; }
   .hero-copy { font-size: 19px; margin-block: 10px 14px; }
