@@ -15,6 +15,9 @@ PREFERRED_PORT = 5000
 
 class LocalServer(ThreadingMixIn, WSGIServer):
     daemon_threads = True
+    # Winsock forbids combining address reuse with an exclusive bind.
+    allow_reuse_address = sys.platform != "win32"
+    allow_reuse_port = False
 
     def server_bind(self):
         if sys.platform == "win32":
